@@ -53,6 +53,12 @@ cc_library_static {
     local_include_dirs: LIBUNWIND_LOCAL_INCLUDES,
     cppflags: LIBUNWIND_CPPFLAGS,
     stl: "none",
+    cflags: [
+        // Runtime library: code generation can add calls into it after LTO
+        // (libcalls, __stack_chk_fail, _Unwind_Resume), and lld cannot pull
+        // bitcode archive members in then. Keep it native.
+        "-fno-lto",
+    ],
     sanitize: {
         never: true,
     },
